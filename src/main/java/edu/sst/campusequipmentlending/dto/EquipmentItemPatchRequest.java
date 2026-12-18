@@ -1,0 +1,16 @@
+package edu.sst.campusequipmentlending.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import java.util.Set;
+
+/** A field that is omitted or explicitly null is left unchanged. A supplied value must be valid. */
+public record EquipmentItemPatchRequest(
+        @Pattern(regexp = NOT_BLANK, message = "must not be blank") @Size(max = 150) String assetName,
+        @Pattern(regexp = NOT_BLANK, message = "must not be blank") @Size(max = 1000) String description,
+        @Size(min = 1, message = "must not be empty") Set<@NotBlank @Size(max = 50) String> categories,
+        Long ownerId) {
+
+    private static final String NOT_BLANK = "(?s).*\\S.*";
+}
